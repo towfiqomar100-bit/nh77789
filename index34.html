@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nafisa Khan ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #0f0000;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #3d0000 0%, #0f0000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 1s ease;
+}
+
+#intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: #ffd700;
+    margin-bottom: 30px;
+}
+
+#enterBtn {
+    padding: 18px 45px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    border: 2px solid #ffd700;
+    background: transparent;
+    color: #ffd700;
+    cursor: pointer;
+    transition: 0.4s;
+    font-weight: bold;
+}
+
+#enterBtn:hover {
+    background: #ffd700;
+    color: #3d0000;
+    box-shadow: 0 0 20px #ffd700;
+}
+
+/* Main */
+#main {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffd700;
+}
+
+#typewriter {
+    margin: 25px 0;
+    min-height: 100px;
+    font-style: italic;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+}
+
+.yesBtn {
+    padding: 14px 35px;
+    background: linear-gradient(45deg,#ffd700,#ffaa00);
+    border: none;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#noBtn {
+    position: absolute;
+    left: 60%;
+    padding: 10px 25px;
+    background: #550000;
+    border: 1px solid #ff4444;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Floating */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+}
+
+@keyframes moveUp {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>To My Dearest Nafisa ❤️</h1>
+    <button id="enterBtn">Open Your Heart</button>
+</div>
+
+<div id="main">
+    <div class="container">
+        <h2>Nafisa Khan ❤️</h2>
+        <p id="typewriter"></p>
+        <div class="buttons">
+            <button class="yesBtn">Yes, Forever ❤️</button>
+            <button id="noBtn">No 🙈</button>
+        </div>
+    </div>
+</div>
+
+<!-- MATCH THIS NAME EXACTLY TO YOUR FILE -->
+<audio id="bgMusic" loop>
+    <source src="I_Wanna_Be_Yours.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+const message = "There are billions of people in this world, but my heart beats differently when I think of you. You are my favorite thought, my best feeling, and my forever home. Will you stay by my side, always?";
+let i = 0;
+
+const enterBtn = document.getElementById("enterBtn");
+const main = document.getElementById("main");
+const intro = document.getElementById("intro");
+const typeEl = document.getElementById("typewriter");
+const music = document.getElementById("bgMusic");
+
+enterBtn.onclick = function() {
+    intro.style.opacity = "0";
+    setTimeout(() => {
+        intro.style.display = "none";
+        main.style.display = "flex";
+        setTimeout(() => main.style.opacity = "1", 100);
+        music.volume = 0.5;
+        music.play().catch(()=>{});
+        typeWriter();
+        setInterval(createFloating, 400);
+    }, 1000);
+};
+
+function typeWriter() {
+    if (i < message.length) {
+        typeEl.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+document.querySelector(".yesBtn").onclick = function() {
+    document.body.innerHTML = `
+        <div style="height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#1a0000;">
+            <h1 style="color:#ffd700;font-size:3rem;">I'm Yours, Nafisa ❤️</h1>
+            <p>Today, tomorrow, and forever.</p>
+            <div style="font-size:4rem;">✨💍✨</div>
+        </div>
+    `;
+};
+
+document.getElementById("noBtn").onmouseover = function() {
+    this.style.left = Math.random()*80 + "%";
+    this.style.top = Math.random()*80 + "%";
+};
+
+function createFloating() {
+    const el = document.createElement("div");
+    el.className = "heart";
+    el.innerHTML = Math.random() > 0.5 ? "❤️" : "✨";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.fontSize = (Math.random()*20+15)+"px";
+    el.style.animation = `moveUp ${Math.random()*3+4}s linear forwards`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+}
+</script>
+
+</body>
+</html>
